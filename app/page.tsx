@@ -1,19 +1,13 @@
 
-// 'use client'
 
 
-import Image from "next/image";
 import { getMethod } from "./utills/helper";
 import KpiCharts from "./components/kpiCharts";
 import Link from "next/link";
 import LineChart from "./components/LineChart";
 import BarChart from "./components/BarChart";
-import ChartGraph from "./components/ChartGraph";
-// import { useEffect, useRef, useState } from "react";
 
 export default async function Home() {
-
-
 
   const statusList = [
     { label: "Total Campaigns", key: "total_campaigns" },
@@ -29,77 +23,53 @@ export default async function Home() {
     { label: "Spend", key: "total_spend" },
   ]
 
-  // const pathRef = useRef<any>(null);
-  // const [pathLength, setPathLength] = useState(0);
-  // const [insights, setInsights] = useState<any>(null);
 
-  // useEffect(() => {
-  //   getTe()
-  //   if (pathRef.current) {
-  //     const length = pathRef.current.getTotalLength();
-  //     setPathLength(length);
-  //     console.log(length, "lengthlength");
-
-  //   }
-  // }, []);
-
-  // useEffect(() => {
-  //   getTe()
-  // }, [])
-
-  // const getTe = async () => {
-  //   const insights = await getMethod('/campaigns/insights');
-  //   setInsights(insights)
-  //   // console.log(insights);
-  // }
   const insights = await getMethod('/campaigns/insights');
-  console.log(insights);
-
   // const ConversionRate = (insights?.insights?.total_conversions / insights?.insights?.total_clicks) * 100;
   // const CTR = (insights?.insights?.total_clicks / insights?.insights?.total_impressions) * 100
   return (
     <div className="bg-[#E9EEF1] p-4">
       <div className=" flex items-center gap-4 rounded-xl">
         {statusList.map((status) => (
-          <div key={status.label} className="flex-[0_0_calc(24%-0px)] p-3 hover:-translate-y-[2px] hover:transition 
+          <Link href={`/campaigns?status=${status.label}`} key={status.label} className="flex-[0_0_calc(24%-0px)] p-3 hover:-translate-y-[2px] hover:transition 
           duration-700 ease-out rounded-xl overflow-hidden shadow bg-[#fff] relative cursor-pointer">
             <p>{status.label}</p>
             <p>{insights?.insights?.[status.key]}</p>
-          </div>
+          </Link>
         ))}
       </div>
 
       <div className="flex items-center justify-between py-2 mt-3">
         <div></div>
-        <Link href="compare-campaign">
+        <Link href="/compare-campaign">
           <p className="secondary-button">Compare Campaign</p>
         </Link>
 
       </div>
       {/* <div className="grid grid-cols-12 p-2">
         <div className=' col-span-11 gap-2 mt-2'> */}
-      <div className={'grid grid-cols-4 my-4 border border-[#ddd] rounded p-2 bg-white'}>
+      {insights?.insights && <div className={'grid grid-cols-4 my-4 border border-[#ddd] rounded p-2 bg-white'}>
         {generalInfo.map((info: any) => (<div key={info.label} className={`my-1`}>
           <p className="text-[#8B8B8B] text-[12px]">{info?.label}</p>
           <p className={`text-[#000] text-[18px]`}>
             {insights?.insights?.[info?.key]}
           </p>
         </div>))}
-      </div>
+      </div>}
       {/* </div>
       </div> */}
-      <div className="flex gap-2 justify-between">
-        <div className="flex-[0_0_50%]">
+      <div className="flex gap-2 justify-between mb-4">
+        {insights?.insights && <div className="w-[50%] bg-white p-2 rounded">
           <LineChart impressions={insights?.insights?.total_impressions} clicks={insights?.insights?.total_clicks}
             conversions={insights?.insights?.total_conversions} />
-        </div>
+        </div>}
         {/* <div className="flex-[0_0_30%]">
           <ChartGraph />
         </div> */}
-        <div className="flex-1">
+        {insights?.insights && <div className="flex-1 bg-white p-2 rounded">
           <BarChart labels={["Impressions", "Clicks", "Conversions"]} values={[insights?.insights?.total_impressions,
           insights?.insights?.total_clicks, insights?.insights?.total_conversions]} />
-        </div>
+        </div>}
       </div>
 
       <div className="flex gap-2 justify-between">

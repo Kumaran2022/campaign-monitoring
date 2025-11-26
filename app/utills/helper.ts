@@ -3,7 +3,6 @@
 
 export const getMethod = async (url: string) => {
     let apiUrl = `https://mixo-fe-backend-task.vercel.app${url}`;
-    console.log(apiUrl, "apiUrl------------");
     try {
         const response = await fetch(apiUrl, {
             method: 'GET',

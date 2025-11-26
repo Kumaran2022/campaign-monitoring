@@ -12,16 +12,20 @@ import {
 import { Doughnut } from "react-chartjs-2";
 
 ChartJS.register(ArcElement, Tooltip, Legend);
-const ChartGraph = () => {
+const ChartGraph = ({ budget, spend }: { budget: number, spend: number }) => {
     const data = {
         labels: ["Spend", "Remaining"],
         datasets: [
             {
-                data: [500, 1000 - 500],
+                data: [spend, budget - spend],
                 backgroundColor: [
                     "rgba(255, 99, 132, 0.8)", // Spend
                     "rgba(201, 203, 207, 0.5)" // Remaining
                 ],
+                options: {
+                    cutout: "35%",   // donut thickness
+                    radius: "15%"    // overall size
+                }
                 // data: [spend, budget - spend],
             },
         ],
